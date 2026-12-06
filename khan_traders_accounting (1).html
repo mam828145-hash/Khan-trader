@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHAN TRADER'S — ব্যবসা হিসাব</title>
+<style>
+:root{--navy:#14243a;--blue:#2457a6;--bg:#f3f6fb;--card:#fff;--ink:#172337;--muted:#68778d;--line:#e4eaf2;--green:#16845b;--red:#c23b48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#14243a,#2457a6);color:white;padding:20px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.5px}.sub{font-size:12px;opacity:.8}.wrap{max-width:1180px;margin:22px auto;padding:0 16px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;color:var(--ink);cursor:pointer;font-weight:650}nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #182c4610}.metric small{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:7px}.section{font-size:18px;margin:6px 0 14px}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #d7dfeb;border-radius:9px;font:inherit;background:white}button.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#edf2fa;color:var(--blue);border:0;border-radius:9px;padding:9px 13px;cursor:pointer}button.danger{background:#fff0f0;color:var(--red);border:0;border-radius:8px;padding:7px 10px;cursor:pointer}.full{grid-column:1/-1}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:650;background:#f8fafd} .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:white;margin-top:14px}.muted{color:var(--muted)}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.notice{background:#fff8e7;border:1px solid #f0dfa9;padding:12px;border-radius:10px;color:#765b18;font-size:13px;margin-bottom:14px}.empty{text-align:center;color:var(--muted);padding:25px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.metric strong{font-size:19px}form{grid-template-columns:1fr}.wrap{margin:12px auto}.brand{font-size:19px}}
+@media print{header,nav,.no-print,form button,.danger{display:none!important}body{background:white}.wrap{max-width:none;margin:0}.panel{display:none!important}.panel.active{display:block!important}.card,.box{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">KHAN TRADER'S</div><div class="sub">Wholesale Business Management • ব্যবসার হিসাব ব্যবস্থাপনা</div></div><div id="today"></div></header>
+<div class="wrap">
+<div class="notice">প্রাথমিক সংস্করণ: এই ডেমোতে তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে। স্থায়ী অনলাইন ব্যবহার, আলাদা কর্মচারী লগইন ও একাধিক ডিভাইসের জন্য সার্ভার/ডেটাবেস যুক্ত করতে হবে।</div>
+<nav id="tabs">
+<button class="active" data-tab="home">ড্যাশবোর্ড</button><button data-tab="products">পণ্য ও স্টক</button><button data-tab="purchase">ক্রয়</button><button data-tab="sales">বিক্রয়</button><button data-tab="ledger">বাকি আদায়</button><button data-tab="expense">খরচ</button><button data-tab="staff">কর্মচারী</button><button data-tab="reports">রিপোর্ট</button>
+</nav>
+<section class="panel active" id="home">
+<h2 class="section">আজকের ব্যবসার সারাংশ</h2><div class="grid">
+<div class="card metric"><small>মোট পণ্য</small><strong id="mProducts">0</strong></div>
+<div class="card metric"><small>বর্তমান স্টক (ইউনিট)</small><strong id="mStock">0</strong></div>
+<div class="card metric"><small>মোট বিক্রি</small><strong id="mSales">৳0</strong></div>
+<div class="card metric"><small>মোট বাকি</small><strong id="mDue">৳0</strong></div>
+<div class="card metric"><small>মোট ক্রয়</small><strong id="mPurchase">৳0</strong></div>
+<div class="card metric"><small>মোট খরচ</small><strong id="mExpense">৳0</strong></div>
+<div class="card metric"><small>আদায়</small><strong id="mCollected">৳0</strong></div>
+<div class="card metric"><small>আনুমানিক লাভ</small><strong id="mProfit">৳0</strong></div>
+</div><div class="box" style="margin-top:15px"><h3 class="section">সাম্প্রতিক লেনদেন</h3><div id="recent"></div></div>
+</section>
+<section class="panel" id="products"><div class="toolbar"><h2 class="section">পণ্য ও স্টক</h2></div>
+<form id="productForm" class="box"><div><label>পণ্যের নাম</label><input name="name" required placeholder="যেমন: চাল"></div><div><label>কোড (ঐচ্ছিক)</label><input name="code"></div><div><label>একক</label><select name="unit"><option>পিস</option><option>কেজি</option><option>বস্তা</option><option>কার্টন</option><option>লিটার</option></select></div><div><label>ক্রয় মূল্য (৳)</label><input name="cost" type="number" min="0" step=".01" required></div><div><label>বিক্রয় মূল্য (৳)</label><input name="price" type="number" min="0" step=".01" required></div><div><label>প্রাথমিক স্টক</label><input name="stock" type="number" min="0" step=".01" value="0"></div><button class="primary full">পণ্য যোগ করুন</button></form><div class="tablewrap" id="productTable"></div>
+</section>
+<section class="panel" id="purchase"><h2 class="section">নতুন মালামাল ক্রয়</h2><form id="purchaseForm" class="box"><div><label>পণ্য</label><select name="product" class="productSelect" required></select></div><div><label>পরিমাণ</label><input name="qty" type="number" min=".01" step=".01" required></div><div><label>প্রতি একক ক্রয় মূল্য (৳)</label><input name="price" type="number" min="0" step=".01" required></div><div><label>সরবরাহকারীর নাম</label><input name="party" placeholder="নাম"></div><div><label>পরিশোধ (৳)</label><input name="paid" type="number" min="0" step=".01" value="0"></div><button class="primary">ক্রয় সংরক্ষণ</button></form><div class="tablewrap" id="purchaseTable"></div></section>
+<section class="panel" id="sales"><h2 class="section">নতুন বিক্রয়</h2><form id="salesForm" class="box"><div><label>পণ্য</label><select name="product" class="productSelect" required></select></div><div><label>পরিমাণ</label><input name="qty" type="number" min=".01" step=".01" required></div><div><label>প্রতি একক বিক্রয় মূল্য (৳)</label><input name="price" type="number" min="0" step=".01" required></div><div><label>কাস্টমারের নাম</label><input name="party" placeholder="নাম"></div><div><label>পরিশোধ (৳)</label><input name="paid" type="number" min="0" step=".01" value="0"></div><button class="primary">বিক্রয় সংরক্ষণ</button></form><div class="tablewrap" id="salesTable"></div></section>
+<section class="panel" id="ledger"><h2 class="section">কাস্টমারের বাকি আদায়</h2><form id="collectForm" class="box"><div><label>কাস্টমারের নাম</label><input name="party" required></div><div><label>আদায়ের পরিমাণ (৳)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>নোট</label><input name="note"></div><button class="primary">আদায় সংরক্ষণ</button></form><div class="tablewrap" id="ledgerTable"></div></section>
+<section class="panel" id="expense"><h2 class="section">অন্যান্য খরচ</h2><form id="expenseForm" class="box"><div><label>খরচের বিবরণ</label><input name="name" required placeholder="যেমন: দোকান ভাড়া"></div><div><label>টাকা (৳)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>নোট</label><input name="note"></div><button class="primary">খরচ যোগ করুন</button></form><div class="tablewrap" id="expenseTable"></div></section>
+<section class="panel" id="staff"><h2 class="section">কর্মচারী তালিকা</h2><form id="staffForm" class="box"><div><label>কর্মচারীর নাম</label><input name="name" required></div><div><label>মোবাইল নম্বর</label><input name="phone"></div><div><label>পদবি</label><input name="role" placeholder="বিক্রয় কর্মী"></div><button class="primary">কর্মচারী যোগ করুন</button></form><div class="tablewrap" id="staffTable"></div></section>
+<section class="panel" id="reports"><div class="toolbar"><h2 class="section">ব্যবসার রিপোর্ট</h2><button class="primary no-print" onclick="window.print()">PDF / প্রিন্ট</button></div><div class="grid" id="reportMetrics"></div><div class="tablewrap" id="reportTable"></div></section>
+</div>
+<script>
+const $=s=>document.querySelector(s), money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+let db=JSON.parse(localStorage.getItem('khanTradersDB')||'{"products":[],"purchases":[],"sales":[],"collections":[],"expenses":[],"staff":[]}');
+const save=()=>{localStorage.setItem('khanTradersDB',JSON.stringify(db));render()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=()=>new Date().toLocaleDateString('bn-BD');
+$('#today').textContent=date();
+$('#tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));render()});
+function table(rows,heads){if(!rows.length)return '<div class="empty">এখনও কোনো তথ্য যোগ করা হয়নি</div>';return '<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
+function row(cells){return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function productOptions(){document.querySelectorAll('.productSelect').forEach(s=>{let old=s.value;s.innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} (স্টক ${p.stock})</option>`).join('');if(old)s.value=old})}
+function render(){
+ productOptions();
+ $('#productTable').innerHTML=table(db.products.map(p=>row([esc(p.name),esc(p.code||'—'),esc(p.unit),money(p.cost),money(p.price),p.stock,`<button class="danger" onclick="del('products',${p.id})">মুছুন</button>`])),['পণ্য','কোড','একক','ক্রয় মূল্য','বিক্রয় মূল্য','স্টক','']);
+ $('#purchaseTable').innerHTML=table(db.purchases.slice().reverse().map(x=>row([x.date,esc(x.name),x.qty,money(x.total),esc(x.party||'—'),money(x.due)])),['তারিখ','পণ্য','পরিমাণ','মোট','সরবরাহকারী','বাকি']);
+ $('#salesTable').innerHTML=table(db.sales.slice().reverse().map(x=>row([x.date,esc(x.name),x.qty,money(x.total),esc(x.party||'—'),money(x.due)])),['তারিখ','পণ্য','পরিমাণ','মোট','কাস্টমার','বাকি']);
+ $('#expenseTable').innerHTML=table(db.expenses.slice().reverse().map(x=>row([x.date,esc(x.name),money(x.amount),esc(x.note||'—')])),['তারিখ','বিবরণ','টাকা','নোট']);
+ $('#staffTable').innerHTML=table(db.staff.map(x=>row([esc(x.name),esc(x.phone||'—'),esc(x.role||'—'),`<button class="danger" onclick="del('staff',${x.id})">মুছুন</button>`])),['নাম','মোবাইল','পদবি','']);
+ $('#ledgerTable').innerHTML=table(db.collections.slice().reverse().map(x=>row([x.date,esc(x.party),money(x.amount),esc(x.note||'—')])),['তারিখ','কাস্টমার','আদায়','নোট']);
+ const sum=a=>a.reduce((s,x)=>s+Number(x),0), sales=sum(db.sales.map(x=>x.total)), purchase=sum(db.purchases.map(x=>x.total)), expense=sum(db.expenses.map(x=>x.amount)), due=sum(db.sales.map(x=>x.due))-sum(db.collections.map(x=>x.amount)), collected=sum(db.sales.map(x=>x.paid))+sum(db.collections.map(x=>x.amount)), stock=db.products.reduce((s,p)=>s+Number(p.stock),0), profit=db.sales.reduce((s,x)=>s+(x.price-x.cost)*x.qty,0)-expense;
+ $('#mProducts').textContent=db.products.length;$('#mStock').textContent=stock;$('#mSales').textContent=money(sales);$('#mDue').textContent=money(Math.max(0,due));$('#mPurchase').textContent=money(purchase);$('#mExpense').textContent=money(expense);$('#mCollected').textContent=money(collected);$('#mProfit').textContent=money(profit);
+ $('#reportMetrics').innerHTML=[['মোট বিক্রি',sales],['মোট ক্রয়',purchase],['মোট খরচ',expense],['আনুমানিক লাভ',profit],['বাকি',Math.max(0,due)],['স্টক ইউনিট',stock]].map(x=>`<div class="card metric"><small>${x[0]}</small><strong>${typeof x[1]==='number'&&x[0].includes('ইউনিট')?x[1]:money(x[1])}</strong></div>`).join('');
+ let all=[...db.purchases.map(x=>({...x,type:'ক্রয়',amount:x.total})),...db.sales.map(x=>({...x,type:'বিক্রয়',amount:x.total})),...db.expenses.map(x=>({...x,type:'খরচ',amount:x.amount})),...db.collections.map(x=>({...x,type:'বাকি আদায়',amount:x.amount}))].sort((a,b)=>b.id-a.id);
+ $('#reportTable').innerHTML=table(all.map(x=>row([x.date,x.type,esc(x.name||x.party||'—'),money(x.amount)])),['তারিখ','ধরন','বিবরণ','টাকা']);
+ let recent=all.slice(0,6);$('#recent').innerHTML=table(recent.map(x=>row([x.date,x.type,esc(x.name||x.party||'—'),money(x.amount)])),['তারিখ','ধরন','বিবরণ','টাকা']);
+}
+function del(k,id){if(confirm('তথ্যটি মুছে ফেলবেন?')){db[k]=db[k].filter(x=>x.id!==id);save()}}
+function add(form,fn){form.addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(form));fn(d);form.reset();save()})}
+const newId=()=>Date.now()+Math.floor(Math.random()*1000);
+add($('#productForm'),d=>db.products.push({id:newId(),...d,cost:+d.cost,price:+d.price,stock:+d.stock}));
+add($('#purchaseForm'),d=>{let p=db.products.find(x=>x.id==d.product);if(!p)return alert('আগে পণ্য যোগ করুন');let qty=+d.qty,price=+d.price,total=qty*price,paid=+d.paid;if(paid>total)return alert('পরিশোধ মোট টাকার বেশি হতে পারবে না');p.stock+=qty;p.cost=price;db.purchases.push({id:newId(),date:date(),name:p.name,qty,price,total,paid,due:total-paid,party:d.party})});
+add($('#salesForm'),d=>{let p=db.products.find(x=>x.id==d.product);if(!p)return alert('আগে পণ্য যোগ করুন');let qty=+d.qty,price=+d.price,total=qty*price,paid=+d.paid;if(qty>p.stock)return alert('পর্যাপ্ত স্টক নেই');if(paid>total)return alert('পরিশোধ মোট টাকার বেশি হতে পারবে না');p.stock-=qty;db.sales.push({id:newId(),date:date(),name:p.name,qty,price,cost:+p.cost,total,paid,due:total-paid,party:d.party})});
+add($('#expenseForm'),d=>db.expenses.push({id:newId(),date:date(),...d,amount:+d.amount}));
+add($('#collectForm'),d=>db.collections.push({id:newId(),date:date(),...d,amount:+d.amount}));
+add($('#staffForm'),d=>db.staff.push({id:newId(),...d}));
+render();
+</script></body></html>
